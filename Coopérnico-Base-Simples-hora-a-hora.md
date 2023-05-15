@@ -47,13 +47,11 @@ template:
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
-          {% set TAR_vazio = -118.5 -%}
-          {% set TAR_fora_vazio = -84.2 -%}
+          {% set TAR = -95.8 -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
             {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_hours')[h] -%}
-            {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
 
             {% if PM == None or MAJ == None %}
               {% set price=PM %}
